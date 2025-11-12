@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        * {
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            min-height: 100vh;
+            font-size: 1rem;
+
+        }
+
+        .maincontainer {
+            display: flex;
+            padding: 0;
+
+        }
+
+        .logout-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #e74c3c;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 70px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+        }
+
+        .details {
+            font-size: 3rem;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            min-width: 50vw;
+
+        }
+
+        input[type=text],
+        select,
+        textarea {
+            width: 70%;
+            /* Full width */
+            padding: 12px;
+            /* Some padding */
+            border: 1px solid #ccc;
+            /* Gray border */
+            border-radius: 4px;
+            /* Rounded borders */
+            box-sizing: border-box;
+            /* Make sure that padding and width stays in place */
+            margin-top: 6px;
+            /* Add a top margin */
+            margin-bottom: 16px;
+            /* Bottom margin */
+            resize: vertical
+                /* Allow the user to vertically resize the textarea (not horizontally) */
+        }
+
+        /* Style the submit button with a specific background color etc */
+        .details form button {
+            background-color: #04AA6D;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* When moving the mouse over the submit button, add a darker green color */
+        .details form button:hover {
+            background-color: #45a049;
+        }
+
+        /* Add a background color and some padding around the form */
+        .container {
+            border-radius: 5px;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .details {
+            font-size: 2rem;
+            padding: 50px;
+            width: 70vw;
+        }
+
+        .details form {
+            width: 80%;
+        }
+
+
+
+        .details label {
+            font-size: 2rem;
+            border: 3px solid #000;
+        }
+
+        table {
+            min-width: 110%;
+            min-height: 20vh;
+        }
+
+        th,
+        td,
+        tr {
+            border: 3px solid #000;
+            /* Add border to bottom of each row */
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="maincontainer">
+        {% include 'hr/navbar.html' %}
+        <div class="details">
+            <form method="post">
+                {% csrf_token%}
+                <table>
+                    <tr style="border:2px solid red">
+                        <th>Q. ID</th>
+                        <th>Question</th>
+                        <th>Answer</th>
+                        <th>Submit Answer</th>
+                        <th>Delete Question</th>
+                    </tr>
+                    {% for q in qalist %}
+                    <tr>
+                        <form method="post">
+                            {% csrf_token%}
+                            <td> {{q.id}}</td>
+                            <td> {{q.Question}}</td>
+                            <td> <input type="text" name="ans" id="" placeholder="Enter Answer"> <input type="text" name="qid" value="{{q.id}}" hidden></td>
+                            <td> <button type="submit">Submit Answer</button> </td>
+                            <td> <button type="submit">Delete Question</button> </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </form>
+        </div>r
+    </div>
+
+</body>
+
+</html>

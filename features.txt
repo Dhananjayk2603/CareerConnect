@@ -1,0 +1,10 @@
+1.job cards filtered by current date or apply date
+2.hr can delete job post
+3.hr can accept or reject the applied job
+4.candidate can remove application
+5.hr can see resume
+6.setting page for update password
+7.Number of Candidate dynamicaly changes
+8.Candidate And hr can see all job Posts on home page
+
+

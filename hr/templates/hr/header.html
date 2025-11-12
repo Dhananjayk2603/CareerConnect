@@ -1,0 +1,93 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        position: sticky;
+        top: 0px;
+        z-index: 10;
+    }
+
+    .header {
+        background-color: #02C37E;
+        color: white;
+        display: flex;
+        height: 10vh;
+        position: sticky;
+        top: 0px;
+        z-index: 10;
+    }
+
+    .headerleft {
+        width: 30%;
+        display: flex;
+        align-items: center;
+        padding: 0 0 0 4%;
+        font-size: 1.8rem;
+    }
+
+    .headerright {
+        width: 80vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        padding: 20px;
+    }
+
+    .headerrightlist {
+        display: flex;
+        width: 100%;
+        justify-content: space-evenly;
+        font-size: 1.5rem;
+
+    }
+
+    .headerrightlist li {
+        list-style: none;
+        margin: 6px;
+        ;
+    }
+
+    .headerrightlist li a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .headerrightlist li button {
+        font-size: 1.3rem;
+        border: none;
+        background-color: white;
+        color: black;
+        border-radius: 10px;
+        width: 180px;
+        height: 25px;
+    }
+
+    .headerrightlist li button a {
+
+        color: black;
+
+    }
+    .navbarlogo{
+        margin-left:10px;
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<header>
+    <div class="header">
+        <div class="headerleft">
+            <i class="fa-brands fa-think-peaks" style="black" ></i>   
+                         <h3 class="navbarlogo">CareerConnect</h3>
+        </div>
+        <div class="headerright">
+            <ul class="headerrightlist">
+                <li><a href="{% url 'cdash' %}">Home</a></li>
+                <li><a href="{% url 'cdashaboutus' %}">About Us</a></li>
+                <li><a href="{% url 'cdashcontactus' %}">Contact Us</a></li>
+                <li><button><a href="{% url 'hrdash' %}">Login/Sign Up</a></button></li>
+            </ul>
+        </div>
+    </div>
+</header>

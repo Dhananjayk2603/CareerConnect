@@ -1,0 +1,39 @@
+
+<style>
+    .sidebar {
+  background-color: #51524e;
+  color: white;
+  width: 220px;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.logout-button{
+  margin-top: 350px;
+}
+h1{
+  text-align: center;
+}
+
+</style>
+<nav class="sidebar">
+  <h1>Candidate</h1><hr>
+    <ul>
+      <li><a href="{% url 'candash' %}"><i class="fas fa-user"></i> Home </a></li>
+      <li><a href="{% url 'mylist' %}"><i class="fas fa-list"></i> My Jobs</a></li>
+      <li><a href="{% url 'cansetting' %}"><i class="fa-solid fa-gear"></i> Setting</a></li>
+      <li><a href="{% url 'canquestionanswerpage' %}"><i class="fa-solid fa-comments"></i> Q&A</a></li>
+    </ul>
+    <button class="logout-button"><a href="{% url 'logout' %}">Logout</a>Logout</button>
+  </nav>
+

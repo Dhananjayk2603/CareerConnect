@@ -1,0 +1,53 @@
+
+<style>
+    .sidebar {
+  background-color: #34495e;
+  color: white;
+  width: 220px;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 10px 0;
+  font-size:1.1rem;
+}
+.sidebar a:hover{
+  color:rgb(134, 134, 188);
+}
+.logout-button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #e74c3c;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+  margin-top:50vh;
+}
+h1{
+  text-align: center;
+}
+</style>
+<nav class="sidebar">
+  <h1>HR</h1><hr>
+
+    <ul>
+      <li><a href="{% url 'hrdash' %}"><i class="fas fa-user"></i> Profile</a></li> 
+      <li><a href="{% url 'postjob' %}"><i class="fas fa-plus-circle"></i> New Job Post</a></li>
+      <li><a href="{% url 'settingpage' %}"><i class="fa-solid fa-gear"></i> Setting</a></li>
+      <li><a href="{% url 'qapage' %}"><i class="fa-solid fa-comment"></i> Q&A</a></li>
+    </ul>
+    <button class="logout-button"><a href="{% url 'logout' %}">Logout</a></button>
+  </nav>
